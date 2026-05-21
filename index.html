@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>综合卡牌游戏 / Card Game Hub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="home-screen" class="screen home-screen is-active" aria-labelledby="home-title">
+      <div class="home-hero">
+        <p class="eyebrow">Card Game Hub</p>
+        <h1 id="home-title">综合卡牌游戏</h1>
+        <p class="home-subtitle">选择你想玩的卡牌模式</p>
+      </div>
+
+      <div class="game-grid" aria-label="游戏模式">
+        <article class="mode-card">
+          <div class="game-cover">
+            <img src="assets/covers/cover-blackjack.png" alt="21点 Blackjack 封面" loading="lazy">
+          </div>
+          <div class="mode-card__body">
+            <h2>21点 Blackjack</h2>
+            <p>尽量接近 21 点但不要超过，与庄家进行一局干净利落的策略对决。</p>
+            <button class="btn btn-primary" type="button" data-start-game="blackjack">开始游戏</button>
+          </div>
+        </article>
+
+        <article class="mode-card">
+          <div class="game-cover">
+            <img src="assets/covers/cover-holdem.png" alt="德州扑克 Texas Hold'em 封面" loading="lazy">
+          </div>
+          <div class="mode-card__body">
+            <h2>德州扑克 Texas Hold'em</h2>
+            <p>与两名不同风格的 AI 对手同桌，从起手牌到摊牌完整体验下注轮。</p>
+            <button class="btn btn-primary" type="button" data-start-game="holdem">开始游戏</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="blackjack-screen" class="screen game-screen" aria-labelledby="blackjack-title">
+      <header class="topbar">
+        <button class="btn btn-ghost" type="button" data-go-home>返回首页</button>
+        <div>
+          <p class="eyebrow">Blackjack</p>
+          <h1 id="blackjack-title">21点 Blackjack</h1>
+        </div>
+        <button class="btn btn-ghost" type="button" data-open-rules="blackjack">Rules</button>
+      </header>
+
+      <p class="game-intro">尽量接近 21 点，但不要超过。A 会自动按最有利的 1 或 11 计算。</p>
+
+      <div class="blackjack-table">
+        <div class="metric-strip">
+          <div class="metric">
+            <span>筹码</span>
+            <strong id="bj-chips">1000</strong>
+          </div>
+          <div class="metric">
+            <span>本局下注</span>
+            <strong id="bj-bet">50</strong>
+          </div>
+          <div class="metric">
+            <span>局数</span>
+            <strong id="bj-rounds">0</strong>
+          </div>
+          <div class="metric">
+            <span>玩家胜</span>
+            <strong id="bj-player-wins">0</strong>
+          </div>
+          <div class="metric">
+            <span>庄家胜</span>
+            <strong id="bj-dealer-wins">0</strong>
+          </div>
+          <div class="metric">
+            <span>平局</span>
+            <strong id="bj-pushes">0</strong>
+          </div>
+        </div>
+
+        <section class="hand-panel" aria-labelledby="bj-dealer-label">
+          <div class="panel-heading">
+            <h2 id="bj-dealer-label">庄家 Dealer</h2>
+            <span class="point-pill" id="bj-dealer-total">?</span>
+          </div>
+          <div id="bj-dealer-cards" class="card-row" aria-live="polite"></div>
+        </section>
+
+        <div id="bj-status" class="status-banner" role="status">点击 New Game 开始。</div>
+
+        <section class="hand-panel" aria-labelledby="bj-player-label">
+          <div class="panel-heading">
+            <h2 id="bj-player-label">玩家 Player</h2>
+            <span class="point-pill" id="bj-player-total">0</span>
+          </div>
+          <div id="bj-player-cards" class="card-row" aria-live="polite"></div>
+        </section>
+
+        <div class="control-panel">
+          <button id="bj-hit" class="btn" type="button">Hit 要牌</button>
+          <button id="bj-stand" class="btn" type="button">Stand 停牌</button>
+          <button id="bj-double" class="btn" type="button">Double 双倍下注</button>
+          <button id="bj-new" class="btn btn-primary" type="button">New Game 新游戏</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="holdem-screen" class="screen game-screen" aria-labelledby="holdem-title">
+      <header class="topbar">
+        <button class="btn btn-ghost" type="button" data-go-home>返回首页</button>
+        <div>
+          <p class="eyebrow">Texas Hold'em</p>
+          <h1 id="holdem-title">德州扑克 Texas Hold'em</h1>
+        </div>
+        <button class="btn btn-ghost" type="button" data-open-rules="holdem">Rules</button>
+      </header>
+
+      <div class="holdem-table">
+        <section class="holdem-info" aria-label="牌局信息">
+          <div class="metric">
+            <span>阶段</span>
+            <strong id="h-stage">Pre-flop</strong>
+          </div>
+          <div class="metric">
+            <span>行动</span>
+            <strong id="h-active">-</strong>
+          </div>
+          <div class="metric">
+            <span>底池 Pot</span>
+            <strong id="h-pot">0</strong>
+          </div>
+          <div class="metric">
+            <span>最高下注</span>
+            <strong id="h-current-bet">0</strong>
+          </div>
+          <div class="metric">
+            <span>最小加注</span>
+            <strong id="h-min-raise">20</strong>
+          </div>
+        </section>
+
+        <section class="opponent-row" aria-label="AI 对手">
+          <article id="h-ai1" class="seat opponent-seat">
+            <div class="seat-meta">
+              <h2>AI 1</h2>
+              <span id="h-ai1-status" class="seat-status">Waiting</span>
+            </div>
+            <div id="h-ai1-cards" class="card-row compact"></div>
+            <div class="seat-stats">
+              <span>筹码 <strong id="h-ai1-chips">1000</strong></span>
+              <span>下注 <strong id="h-ai1-bet">0</strong></span>
+            </div>
+          </article>
+
+          <article id="h-ai2" class="seat opponent-seat">
+            <div class="seat-meta">
+              <h2>AI 2</h2>
+              <span id="h-ai2-status" class="seat-status">Waiting</span>
+            </div>
+            <div id="h-ai2-cards" class="card-row compact"></div>
+            <div class="seat-stats">
+              <span>筹码 <strong id="h-ai2-chips">1000</strong></span>
+              <span>下注 <strong id="h-ai2-bet">0</strong></span>
+            </div>
+          </article>
+        </section>
+
+        <section class="community-panel" aria-label="公共牌">
+          <div class="pot-chip">Pot <strong id="h-pot-center">0</strong></div>
+          <div id="h-community-cards" class="card-row community-row"></div>
+          <div id="h-status" class="status-banner" role="status">点击 New Hand 开始。</div>
+        </section>
+
+        <section class="player-seat seat" aria-label="当前玩家">
+          <div class="seat-meta">
+            <h2>玩家 Player</h2>
+            <span id="h-player-status" class="seat-status">Waiting</span>
+          </div>
+          <div id="h-player-cards" class="card-row"></div>
+          <div class="seat-stats">
+            <span>筹码 <strong id="h-player-chips">1000</strong></span>
+            <span>下注 <strong id="h-player-bet">0</strong></span>
+            <span>最佳牌型 <strong id="h-player-best">-</strong></span>
+          </div>
+        </section>
+
+        <section class="holdem-actions" aria-label="德州扑克操作">
+          <div class="raise-box">
+            <label for="h-raise-input">加注至</label>
+            <input id="h-raise-input" type="number" min="20" max="1000" step="10" value="40">
+          </div>
+          <div class="control-panel">
+            <button id="h-fold" class="btn" type="button">Fold 弃牌</button>
+            <button id="h-check" class="btn" type="button">Check 过牌</button>
+            <button id="h-call" class="btn" type="button">Call 跟注</button>
+            <button id="h-raise" class="btn" type="button">Raise 加注</button>
+            <button id="h-allin" class="btn" type="button">All-in 全下</button>
+            <button id="h-new-hand" class="btn btn-primary" type="button">New Hand</button>
+            <button id="h-reset-chips" class="btn btn-ghost" type="button">Reset Chips</button>
+          </div>
+        </section>
+
+        <section class="action-log" aria-label="行动记录">
+          <h2>行动记录</h2>
+          <ol id="h-log"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="rules-modal" class="modal" aria-hidden="true">
+    <div class="modal__overlay" data-close-modal></div>
+    <section class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <button class="modal__close" type="button" data-close-modal aria-label="关闭规则弹窗">×</button>
+      <p class="eyebrow">Rules</p>
+      <h2 id="rules-title">规则</h2>
+      <div id="rules-copy" class="rules-copy"></div>
+      <img id="rules-image" class="rules-image" src="" alt="">
+    </section>
+  </div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/blackjack.js"></script>
+  <script src="js/holdem.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
