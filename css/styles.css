@@ -218,44 +218,149 @@ p {
 }
 
 .btn {
-  min-height: 44px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius);
-  padding: 10px 15px;
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.1);
+  --btn-bg-top: rgba(20, 48, 68, 0.76);
+  --btn-bg-bottom: rgba(7, 30, 27, 0.92);
+  --btn-border: rgba(148, 163, 184, 0.52);
+  --btn-glow: rgba(148, 163, 184, 0.18);
+  --btn-text: #f8fafc;
+  --btn-icon-bg: rgba(255, 255, 255, 0.12);
+  --btn-icon-text: #f8fafc;
+  position: relative;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  overflow: hidden;
+  border: 1px solid var(--btn-border);
+  border-radius: 16px;
+  padding: 11px 18px;
+  color: var(--btn-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), transparent 42%),
+    linear-gradient(180deg, var(--btn-bg-top), var(--btn-bg-bottom));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 12px 28px rgba(0, 0, 0, 0.22),
+    0 0 22px var(--btn-glow);
   cursor: pointer;
-  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.btn::after {
+  position: absolute;
+  inset: 1px 1px auto;
+  height: 42%;
+  border-radius: 15px 15px 999px 999px;
+  content: "";
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent);
+  pointer-events: none;
+}
+
+.btn-icon,
+.btn-label {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-icon {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: var(--btn-icon-text);
+  background: var(--btn-icon-bg);
+  box-shadow: 0 0 18px var(--btn-glow);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.btn-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  border-color: rgba(250, 204, 21, 0.55);
-  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+  border-color: rgba(250, 204, 21, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 18px 38px rgba(0, 0, 0, 0.3),
+    0 0 30px var(--btn-glow);
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.99);
 }
 
 .btn:disabled {
   cursor: not-allowed;
-  opacity: 0.42;
+  filter: grayscale(0.42);
+  opacity: 0.46;
 }
 
-.btn-primary {
-  border-color: rgba(250, 204, 21, 0.7);
-  color: #1f1300;
-  font-weight: 800;
-  background: linear-gradient(180deg, var(--accent-bright), var(--accent));
+.btn-wide {
+  width: 100%;
 }
 
-.btn-primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #fde047, #f59e0b);
+.btn-action {
+  min-height: 56px;
+  padding-inline: 24px;
+  font-size: 1.02rem;
+}
+
+.btn-primary,
+.btn-gold {
+  --btn-bg-top: rgba(187, 128, 12, 0.95);
+  --btn-bg-bottom: rgba(89, 56, 4, 0.96);
+  --btn-border: rgba(250, 204, 21, 0.86);
+  --btn-glow: rgba(245, 158, 11, 0.38);
+  --btn-text: #fff6d7;
+  --btn-icon-bg: rgba(255, 232, 162, 0.22);
+  --btn-icon-text: #fff3c4;
+}
+
+.btn-green {
+  --btn-bg-top: rgba(20, 83, 66, 0.88);
+  --btn-bg-bottom: rgba(4, 42, 33, 0.96);
+  --btn-border: rgba(134, 239, 172, 0.52);
+  --btn-glow: rgba(34, 197, 94, 0.24);
+  --btn-text: #e8fff2;
+  --btn-icon-bg: rgba(134, 239, 172, 0.16);
+  --btn-icon-text: #bbf7d0;
+}
+
+.btn-blue {
+  --btn-bg-top: rgba(31, 61, 100, 0.9);
+  --btn-bg-bottom: rgba(13, 25, 48, 0.96);
+  --btn-border: rgba(147, 197, 253, 0.58);
+  --btn-glow: rgba(96, 165, 250, 0.25);
+  --btn-text: #eef6ff;
+  --btn-icon-bg: rgba(147, 197, 253, 0.16);
+  --btn-icon-text: #bfdbfe;
+}
+
+.btn-red {
+  --btn-bg-top: rgba(110, 33, 41, 0.9);
+  --btn-bg-bottom: rgba(45, 12, 20, 0.96);
+  --btn-border: rgba(248, 113, 113, 0.58);
+  --btn-glow: rgba(239, 68, 68, 0.24);
+  --btn-text: #fff1f2;
+  --btn-icon-bg: rgba(248, 113, 113, 0.16);
+  --btn-icon-text: #fecaca;
 }
 
 .btn-ghost {
-  background: rgba(8, 47, 37, 0.36);
+  --btn-bg-top: rgba(15, 61, 46, 0.48);
+  --btn-bg-bottom: rgba(7, 24, 22, 0.82);
+  --btn-border: rgba(203, 213, 225, 0.3);
+  --btn-glow: rgba(148, 163, 184, 0.12);
 }
 
 .blackjack-table,
@@ -372,6 +477,11 @@ p {
   transform-style: preserve-3d;
 }
 
+.playing-card--image {
+  border: 0;
+  background: transparent;
+}
+
 .playing-card--compact {
   --card-w: clamp(54px, 7vw, 82px);
 }
@@ -383,16 +493,34 @@ p {
 }
 
 .playing-card--back {
-  background: #101827;
+  border-color: rgba(255, 255, 255, 0.82);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(226, 232, 240, 0.98)),
+    #f8fafc;
 }
 
-.card-image {
+.playing-card--image.playing-card--back {
+  border: 0;
+  background: transparent;
+}
+
+.card-art-frame {
   position: absolute;
   inset: 0;
   z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.card-art-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
 }
 
 .card-fallback {
@@ -402,14 +530,17 @@ p {
   grid-template-rows: auto 1fr auto;
   padding: 8px;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(226, 232, 240, 0.98)),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(238, 242, 247, 0.94)),
     #f8fafc;
 }
 
 .card-corner {
+  position: relative;
+  z-index: 3;
   font-size: clamp(0.85rem, 1.8vw, 1.2rem);
   font-weight: 900;
   line-height: 1;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .card-corner--bottom {
@@ -418,9 +549,15 @@ p {
 }
 
 .card-suit {
+  position: relative;
+  z-index: 1;
   place-self: center;
   font-size: clamp(1.7rem, 4vw, 2.7rem);
   font-weight: 900;
+}
+
+.playing-card--with-art .card-suit {
+  opacity: 0.08;
 }
 
 .playing-card.red {
@@ -433,12 +570,28 @@ p {
 
 .card-back-fallback {
   position: absolute;
-  inset: 7px;
+  inset: 4%;
+  z-index: 0;
   border-radius: 5px;
   background:
     linear-gradient(45deg, rgba(250, 204, 21, 0.18) 25%, transparent 25% 50%, rgba(250, 204, 21, 0.18) 50% 75%, transparent 75%),
     linear-gradient(135deg, #111827, #0f3d2e);
   background-size: 18px 18px, auto;
+}
+
+.card-back-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.card-back-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .deal-in {
@@ -660,19 +813,10 @@ p {
   font-size: clamp(1.4rem, 4vw, 2rem);
 }
 
-.rules-copy {
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-.rules-copy ul {
-  padding-left: 20px;
-}
-
 .rules-image {
   width: 100%;
-  max-height: 360px;
-  margin-top: 18px;
+  max-height: min(66vh, 680px);
+  margin-top: 0;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius);
   object-fit: contain;
@@ -771,6 +915,25 @@ p {
 
   .topbar .btn {
     width: 100%;
+  }
+
+  .btn {
+    gap: 8px;
+    min-height: 46px;
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .btn-action {
+    min-height: 52px;
+    padding-inline: 10px;
+  }
+
+  .btn-icon {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+    font-size: 0.82rem;
   }
 
   .metric-strip,

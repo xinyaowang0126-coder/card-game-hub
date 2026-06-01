@@ -19,23 +19,16 @@
     K: 13
   };
 
-  const CARD_BACK_IMAGE = "assets/cards/card-back.png";
-
-  // Current local card-face assets discovered in assets/cards. Missing ranks use CSS fallback cards.
-  const CARD_IMAGE_MAP = {
-    "J-spades": "assets/cards/J-spades.png",
-    "J-hearts": "assets/cards/J-hearts.png",
-    "J-diamonds": "assets/cards/J-diamonds.png",
-    "J-clubs": "assets/cards/J-clubs.png",
-    "Q-spades": "assets/cards/Q-spades.png",
-    "Q-hearts": "assets/cards/Q-hearts.png",
-    "Q-diamonds": "assets/cards/Q-diamonds.png",
-    "Q-clubs": "assets/cards/Q-clubs.png",
-    "K-spades": "assets/cards/K-spades.png",
-    "K-hearts": "assets/cards/K-hearts.png",
-    "K-diamonds": "assets/cards/K-diamonds.png",
-    "K-clubs": "assets/cards/K-clubs.png"
+  const SUIT_CODES = {
+    spades: "S",
+    hearts: "H",
+    diamonds: "D",
+    clubs: "C"
   };
+
+  const CARD_BACK_IMAGE = "assets/cards/card_back.png";
+
+  const CARD_IMAGE_MAP = buildCardImageMap();
 
   const SUIT_SYMBOLS = {
     spades: "♠",
@@ -46,6 +39,20 @@
 
   function cardKey(card) {
     return `${card.rank}-${card.suit}`;
+  }
+
+  function getCardImagePath(rank, suit) {
+    return `assets/cards/${rank}${SUIT_CODES[suit]}.png`;
+  }
+
+  function buildCardImageMap() {
+    const imageMap = {};
+    SUITS.forEach((suit) => {
+      RANKS.forEach((rank) => {
+        imageMap[`${rank}-${suit}`] = getCardImagePath(rank, suit);
+      });
+    });
+    return imageMap;
   }
 
   function createDeck() {
@@ -104,7 +111,7 @@
 
     const top = document.createElement("span");
     top.className = "card-corner card-corner--top";
-    top.textContent = card.rank;
+    top.textContent = `${card.rank}${getSuitSymbol(card.suit)}`;
 
     const center = document.createElement("span");
     center.className = "card-suit";
@@ -112,7 +119,7 @@
 
     const bottom = document.createElement("span");
     bottom.className = "card-corner card-corner--bottom";
-    bottom.textContent = card.rank;
+    bottom.textContent = `${card.rank}${getSuitSymbol(card.suit)}`;
 
     face.append(top, center, bottom);
     return face;
@@ -130,23 +137,30 @@
     }
     element.setAttribute("aria-label", formatCard(card));
 
-    const fallback = buildFallbackFace(card);
-    element.appendChild(fallback);
-
     const imagePath = getCardImage(card);
     if (imagePath) {
+      element.classList.add("playing-card--image");
+      element.classList.add("playing-card--with-art");
+      const artFrame = document.createElement("div");
+      artFrame.className = "card-art-frame";
+
       const image = document.createElement("img");
-      image.className = "card-image";
+      image.className = "card-art-image";
       image.src = imagePath;
       image.alt = formatCard(card);
       image.loading = "lazy";
       image.addEventListener("error", () => {
-        image.remove();
+        artFrame.remove();
+        element.classList.remove("playing-card--image");
+        element.classList.remove("playing-card--with-art");
         element.classList.add("uses-fallback");
+        element.appendChild(buildFallbackFace(card));
       });
-      element.appendChild(image);
+      artFrame.appendChild(image);
+      element.appendChild(artFrame);
     } else {
       element.classList.add("uses-fallback");
+      element.appendChild(buildFallbackFace(card));
     }
 
     return element;
@@ -160,21 +174,27 @@
     }
     element.setAttribute("aria-label", "Hidden card");
 
-    const fallback = document.createElement("div");
-    fallback.className = "card-back-fallback";
-    fallback.setAttribute("aria-hidden", "true");
-    element.appendChild(fallback);
+    element.classList.add("playing-card--image");
+
+    const backFrame = document.createElement("div");
+    backFrame.className = "card-back-frame";
 
     const image = document.createElement("img");
-    image.className = "card-image";
+    image.className = "card-back-image";
     image.src = CARD_BACK_IMAGE;
     image.alt = "Card back";
     image.loading = "lazy";
     image.addEventListener("error", () => {
-      image.remove();
+      backFrame.remove();
+      element.classList.remove("playing-card--image");
       element.classList.add("uses-fallback");
+      const fallback = document.createElement("div");
+      fallback.className = "card-back-fallback";
+      fallback.setAttribute("aria-hidden", "true");
+      element.appendChild(fallback);
     });
-    element.appendChild(image);
+    backFrame.appendChild(image);
+    element.appendChild(backFrame);
     return element;
   }
 

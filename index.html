@@ -23,7 +23,10 @@
           <div class="mode-card__body">
             <h2>21点 Blackjack</h2>
             <p>尽量接近 21 点但不要超过，与庄家进行一局干净利落的策略对决。</p>
-            <button class="btn btn-primary" type="button" data-start-game="blackjack">开始游戏</button>
+            <button class="btn btn-primary btn-wide" type="button" data-start-game="blackjack">
+              <span class="btn-icon" aria-hidden="true">▶</span>
+              <span class="btn-label">开始游戏</span>
+            </button>
           </div>
         </article>
 
@@ -34,7 +37,10 @@
           <div class="mode-card__body">
             <h2>德州扑克 Texas Hold'em</h2>
             <p>与两名不同风格的 AI 对手同桌，从起手牌到摊牌完整体验下注轮。</p>
-            <button class="btn btn-primary" type="button" data-start-game="holdem">开始游戏</button>
+            <button class="btn btn-primary btn-wide" type="button" data-start-game="holdem">
+              <span class="btn-icon" aria-hidden="true">▶</span>
+              <span class="btn-label">开始游戏</span>
+            </button>
           </div>
         </article>
       </div>
@@ -42,12 +48,18 @@
 
     <section id="blackjack-screen" class="screen game-screen" aria-labelledby="blackjack-title">
       <header class="topbar">
-        <button class="btn btn-ghost" type="button" data-go-home>返回首页</button>
+        <button class="btn btn-ghost" type="button" data-go-home>
+          <span class="btn-icon" aria-hidden="true">←</span>
+          <span class="btn-label">返回首页</span>
+        </button>
         <div>
           <p class="eyebrow">Blackjack</p>
           <h1 id="blackjack-title">21点 Blackjack</h1>
         </div>
-        <button class="btn btn-ghost" type="button" data-open-rules="blackjack">Rules</button>
+        <button class="btn btn-ghost" type="button" data-open-rules="blackjack">
+          <span class="btn-icon" aria-hidden="true">?</span>
+          <span class="btn-label">Rules</span>
+        </button>
       </header>
 
       <p class="game-intro">尽量接近 21 点，但不要超过。A 会自动按最有利的 1 或 11 计算。</p>
@@ -99,22 +111,40 @@
         </section>
 
         <div class="control-panel">
-          <button id="bj-hit" class="btn" type="button">Hit 要牌</button>
-          <button id="bj-stand" class="btn" type="button">Stand 停牌</button>
-          <button id="bj-double" class="btn" type="button">Double 双倍下注</button>
-          <button id="bj-new" class="btn btn-primary" type="button">New Game 新游戏</button>
+          <button id="bj-hit" class="btn btn-gold btn-action" type="button">
+            <span class="btn-icon" aria-hidden="true">♠</span>
+            <span class="btn-label">Hit 要牌</span>
+          </button>
+          <button id="bj-stand" class="btn btn-green btn-action" type="button">
+            <span class="btn-icon" aria-hidden="true">✋</span>
+            <span class="btn-label">Stand 停牌</span>
+          </button>
+          <button id="bj-double" class="btn btn-gold btn-action" type="button">
+            <span class="btn-icon" aria-hidden="true">×2</span>
+            <span class="btn-label">Double 双倍下注</span>
+          </button>
+          <button id="bj-new" class="btn btn-blue btn-action" type="button">
+            <span class="btn-icon" aria-hidden="true">⟳</span>
+            <span class="btn-label">New Game 新游戏</span>
+          </button>
         </div>
       </div>
     </section>
 
     <section id="holdem-screen" class="screen game-screen" aria-labelledby="holdem-title">
       <header class="topbar">
-        <button class="btn btn-ghost" type="button" data-go-home>返回首页</button>
+        <button class="btn btn-ghost" type="button" data-go-home>
+          <span class="btn-icon" aria-hidden="true">←</span>
+          <span class="btn-label">返回首页</span>
+        </button>
         <div>
           <p class="eyebrow">Texas Hold'em</p>
           <h1 id="holdem-title">德州扑克 Texas Hold'em</h1>
         </div>
-        <button class="btn btn-ghost" type="button" data-open-rules="holdem">Rules</button>
+        <button class="btn btn-ghost" type="button" data-open-rules="holdem">
+          <span class="btn-icon" aria-hidden="true">?</span>
+          <span class="btn-label">Rules</span>
+        </button>
       </header>
 
       <div class="holdem-table">
@@ -192,13 +222,34 @@
             <input id="h-raise-input" type="number" min="20" max="1000" step="10" value="40">
           </div>
           <div class="control-panel">
-            <button id="h-fold" class="btn" type="button">Fold 弃牌</button>
-            <button id="h-check" class="btn" type="button">Check 过牌</button>
-            <button id="h-call" class="btn" type="button">Call 跟注</button>
-            <button id="h-raise" class="btn" type="button">Raise 加注</button>
-            <button id="h-allin" class="btn" type="button">All-in 全下</button>
-            <button id="h-new-hand" class="btn btn-primary" type="button">New Hand</button>
-            <button id="h-reset-chips" class="btn btn-ghost" type="button">Reset Chips</button>
+            <button id="h-fold" class="btn btn-red btn-action" type="button">
+              <span class="btn-icon" aria-hidden="true">×</span>
+              <span class="btn-label">Fold 弃牌</span>
+            </button>
+            <button id="h-check" class="btn btn-green btn-action" type="button">
+              <span class="btn-icon" aria-hidden="true">✓</span>
+              <span class="btn-label">Check 过牌</span>
+            </button>
+            <button id="h-call" class="btn btn-gold btn-action" type="button">
+              <span class="btn-icon" aria-hidden="true">→</span>
+              <span class="btn-label">Call 跟注</span>
+            </button>
+            <button id="h-raise" class="btn btn-blue btn-action" type="button">
+              <span class="btn-icon" aria-hidden="true">⇧</span>
+              <span class="btn-label">Raise 加注</span>
+            </button>
+            <button id="h-allin" class="btn btn-red btn-action" type="button">
+              <span class="btn-icon" aria-hidden="true">!</span>
+              <span class="btn-label">All-in 全下</span>
+            </button>
+            <button id="h-new-hand" class="btn btn-gold btn-action" type="button">
+              <span class="btn-icon" aria-hidden="true">⟳</span>
+              <span class="btn-label">New Hand</span>
+            </button>
+            <button id="h-reset-chips" class="btn btn-ghost btn-action" type="button">
+              <span class="btn-icon" aria-hidden="true">↺</span>
+              <span class="btn-label">Reset Chips</span>
+            </button>
           </div>
         </section>
 
@@ -212,17 +263,15 @@
 
   <div id="rules-modal" class="modal" aria-hidden="true">
     <div class="modal__overlay" data-close-modal></div>
-    <section class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+    <section class="modal__dialog" role="dialog" aria-modal="true" aria-label="规则图片">
       <button class="modal__close" type="button" data-close-modal aria-label="关闭规则弹窗">×</button>
-      <p class="eyebrow">Rules</p>
-      <h2 id="rules-title">规则</h2>
-      <div id="rules-copy" class="rules-copy"></div>
       <img id="rules-image" class="rules-image" src="" alt="">
     </section>
   </div>
 
   <script src="js/cards.js"></script>
   <script src="js/blackjack.js"></script>
+  <script src="js/holdem-rules.js"></script>
   <script src="js/holdem.js"></script>
   <script src="js/main.js"></script>
 </body>
